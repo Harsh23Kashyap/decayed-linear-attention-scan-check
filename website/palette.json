@@ -1,0 +1,18 @@
+{"pairs": [
+ {"name": "ink on paper", "fg": "#1d1b1f", "bg": "#f7f6f2", "kind": "text"},
+ {"name": "secondary on paper", "fg": "#4f4a55", "bg": "#f7f6f2", "kind": "text"},
+ {"name": "muted on paper", "fg": "#605a66", "bg": "#f7f6f2", "kind": "text"},
+ {"name": "muted on raised", "fg": "#605a66", "bg": "#ffffff", "kind": "text"},
+ {"name": "accent link on paper", "fg": "#5b235c", "bg": "#f7f6f2", "kind": "text"},
+ {"name": "paper on accent button", "fg": "#f7f6f2", "bg": "#5b235c", "kind": "text"},
+ {"name": "paper on ink hover", "fg": "#f7f6f2", "bg": "#1d1b1f", "kind": "text"},
+ {"name": "chart paper marks on raised", "fg": "#5b235c", "bg": "#f7f6f2", "kind": "ui"},
+ {"name": "chart single-token marks", "fg": "#7a5c1e", "bg": "#f7f6f2", "kind": "ui"},
+ {"name": "dark ink on paper", "fg": "#ecebef", "bg": "#18161a", "kind": "text"},
+ {"name": "dark secondary", "fg": "#c4bfc9", "bg": "#18161a", "kind": "text"},
+ {"name": "dark muted on raised", "fg": "#aaa4b0", "bg": "#211f24", "kind": "text"},
+ {"name": "dark accent link", "fg": "#d9a6d9", "bg": "#18161a", "kind": "text"},
+ {"name": "dark paper on accent button", "fg": "#18161a", "bg": "#d9a6d9", "kind": "text"},
+ {"name": "dark paper on ink hover", "fg": "#18161a", "bg": "#ecebef", "kind": "text"},
+ {"name": "dark chart single-token marks", "fg": "#d8b46a", "bg": "#211f24", "kind": "ui"}
+]}

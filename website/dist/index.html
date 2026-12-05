@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Decayed scans in Higher-order Linear Attention: an independent check</title>
+  <meta name="description" content="An independent NumPy check of the decayed scan in Higher-order Linear Attention, with a case inspector over the synthetic instances we ran.">
+  <script type="module" crossorigin src="/decayed-linear-attention-scan-check/assets/main-BbNYgcql.js"></script>
+  <link rel="stylesheet" crossorigin href="/decayed-linear-attention-scan-check/assets/main-j3azfuAR.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="kicker">Independent study of Higher-order Linear Attention (Zhang, Qin, Wang, Gu)</p>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. The page needs data.json next to this file; check the connection or the deployed folder, then try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="hero" aria-labelledby="q">
+        <div class="hero-text">
+          <h1 id="q">Does a parallel scan give the same outputs as the step-by-step update in Higher-order Linear Attention?</h1>
+          <h2 class="small-h">What the paper set out to do</h2>
+          <p>Higher-order Linear Attention keeps a few running summaries of the keys and values, so second-order attention can stream one token at a time with a fixed-size state. Theorem 1 says those summaries give exactly the masked second-order output. Theorem 2 says the summaries can also be combined in parallel, with an associative operator under a Blelloch scan, and the result equals the serial update.</p>
+          <h2 class="small-h">Decay off: what we reproduced, Theorems 1 and 2</h2>
+          <p class="finding" data-claim="C4"></p>
+          <p class="claim-tag">Claim C4, actual local execution, NumPy float64 on synthetic inputs</p>
+          <p><a class="action" href="#inspector">Open the case inspector</a></p>
+        </div>
+        <aside class="saved" aria-labelledby="saved-h">
+          <h2 id="saved-h" class="small-h">Saved example, decay off</h2>
+          <p class="saved-meta" id="saved-meta"></p>
+          <dl class="pair-list" id="saved-list"></dl>
+          <p class="note">Relative error of each comparison for this instance; the tolerance is 1e-10.</p>
+          <button id="export-base" type="button">Save this case card</button>
+        </aside>
+      </section>
+
+      <section aria-labelledby="study-h">
+        <h2 id="study-h">Our study: Theorem 2 with decay switched on</h2>
+        <p>Theorem 2 also covers exponential decay. We rebuilt the summaries, the decayed operator and the decayed serial update from the paper's equations in NumPy, on synthetic random inputs. The authors' repository has no code, so every comparison here is between two equations as we read and transcribed them, in our setup, not with their implementation. A difference here is a difference in setup: it can come from our reading of how decay enters each equation.</p>
+        <p class="claim-line" data-claim="C9"></p>
+
+        <h3>Decay on, gamma 0.9: the operator and the serial update, as we read them, give different outputs</h3>
+        <p data-claim="C1"></p>
+        <p class="claim-tag">Claim C1, actual local execution</p>
+        <p data-claim="C2"></p>
+        <p class="claim-tag">Claim C2, actual local execution</p>
+        <figure class="brackets" aria-labelledby="br-cap">
+          <div class="br-row" aria-hidden="true">
+            <span class="br">(A B) C</span><span class="br-gap">residual</span><span class="br">A (B C)</span>
+          </div>
+          <figcaption id="br-cap">An associative operator gives the same answer for both bracketings of three segments. The scan regroups segments freely, so any residual between the two shows up in its output.</figcaption>
+        </figure>
+
+        <h3>Decay on, gamma 0.9: an operator with gamma squared on G matches its own serial form</h3>
+        <p>In our reading, both S and C decay by gamma per step, so their product, and the G term that cancels its future pairs, decays by gamma squared. With that setup choice, which the claim below calls the corrected operator, the scan and the serial form agree.</p>
+        <div class="eqs">
+          <p><span class="lbl">Gamma-squared operator</span><code>G = ρ_B² G_A + G_B + ρ_B S_B C_A</code></p>
+          <p><span class="lbl">Matching serial form</span><code>G_t = γ² G_(t-1) + γ k_t k_tᵀ C_(t-1)</code></p>
+        </div>
+        <p data-claim="C3"></p>
+        <p class="claim-tag">Claim C3, actual local execution</p>
+        <p data-claim="C6"></p>
+        <p class="claim-tag">Claim C6, actual local execution</p>
+
+        <h3>Decay on, gamma 0.5 and 0.99</h3>
+        <p data-claim="C5"></p>
+        <p class="claim-tag">Claim C5, actual local execution</p>
+
+        <figure class="chart-fig" aria-labelledby="chart-h">
+          <h3 id="chart-h">Scan against serial error per instance, decay on, gamma <span id="chart-gamma"></span></h3>
+          <div class="scroll-region" role="region" aria-label="Error chart" tabindex="0">
+            <svg id="chart" role="img" aria-labelledby="chart-desc" viewBox="0 0 720 320" width="720" height="320"></svg>
+          </div>
+          <p id="chart-desc" class="note"></p>
+          <ul class="legend">
+            <li><span class="key key-paper" aria-hidden="true"></span>Paper operator</li>
+            <li><span class="key key-matched" aria-hidden="true"></span>Single-token fix only</li>
+            <li><span class="key key-corrected" aria-hidden="true"></span>Gamma-squared operator</li>
+          </ul>
+        </figure>
+      </section>
+
+      <section id="inspector" aria-labelledby="insp-h">
+        <h2 id="insp-h">Case inspector: the decay-on instances we ran</h2>
+        <p>Pick a gamma and a seed, choose two operator variants, and read the six error metrics side by side. The protocol counts an instance as a mismatch for the paper operator when its scan error is above the floor, and as agreement for the gamma-squared operator when its error is at or below the tolerance. Save case card downloads the selected instance with the data hash and claim ids; <code>tools/check_export.py</code> checks it against data.json.</p>
+        <div class="controls">
+          <label>Gamma <select id="gamma"></select></label>
+          <label>Seed <select id="seed"></select></label>
+          <label>Variant A <select id="va"></select></label>
+          <label>Variant B <select id="vb"></select></label>
+        </div>
+        <div class="controls">
+          <button id="play" type="button">Step through seeds</button>
+          <button id="pause" type="button">Pause</button>
+          <span id="playstate" class="note" aria-live="polite">paused</span>
+          <button id="export" type="button" class="primary">Save case card</button>
+        </div>
+        <p id="verdict" class="verdict" aria-live="polite"></p>
+        <div class="scroll-region" role="region" aria-label="Metrics for the selected instance" tabindex="0">
+          <table id="metrics">
+            <caption id="metrics-cap"></caption>
+            <thead><tr><th scope="col">Metric</th><th scope="col" id="th-a"></th><th scope="col" id="th-b"></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="disclosures" aria-labelledby="more-h">
+        <h2 id="more-h">Methods, limits, evidence and sources</h2>
+        <details>
+          <summary>Separate statements</summary>
+          <ul>
+            <li>Replicated: Theorem 1 and Theorem 2 with decay off, on synthetic inputs (claim C4).</li>
+            <li>Extended and measured: the decayed operator under a Blelloch scan at three gammas, its associativity residual, and an operator with gamma squared on G (claims C1, C2, C3, C5, C6).</li>
+            <li>Application: the case inspector reads the saved per-instance metrics, compares two variants and exports a case card; it runs no new computation.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Methods</summary>
+          <p>NumPy in float64, one locked environment. The evaluation seeds were fixed and the verdict rule written before the run. Each variant's Blelloch scan, left fold and chunked scan are compared with its own serial update; the dense decayed reference is our own choice because the paper writes none.</p>
+        </details>
+        <details>
+          <summary>Limits</summary>
+          <p data-claim="C9"></p>
+          <p>Nothing here covers trained models, float32, the normalized output, the third-order extension or longer sequences. A transcription error on our side would change the conclusion, which is why both equations are printed above.</p>
+        </details>
+        <details>
+          <summary>Evidence</summary>
+          <p data-claim="C7"></p>
+          <p data-claim="C8"></p>
+          <p>Data hash for this page: <code id="hash"></code></p>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul>
+            <li>Paper: Higher-order Linear Attention, Zhang, Qin, Wang, Gu, <a href="https://arxiv.org/abs/2510.27258v3">arXiv 2510.27258v3</a>.</li>
+            <li>The authors' repository holds the paper under CC BY 4.0 and no code; our implementation is written from the equations.</li>
+            <li>Design review used Unslop by Damir Sokolovsky, CC BY 4.0.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Higher-order Linear Attention; not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/decayed-linear-attention-scan-check">Source and supplied research evidence</a></p></body>
+</html>

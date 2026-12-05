@@ -1,0 +1,157 @@
+{
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "results/extension/summary.json": "433a48e2c2320d9994652c3805b9686e866d2e21a7b564e6e45074b8a5042aa2",
+  "results/extension/progress.jsonl": "29ee3da77f2bb006fe0e747518cfd846b897dd0c8de50c8a0ad8997584dbc886"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "cohort is seeds 1000 to 1019",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "shape n=64 d=16 dv=8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary gamma 0.9",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "gamma set",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "progress.jsonl has 60 rows in run order",
+   "ok": true,
+   "detail": "60 rows"
+  },
+  {
+   "name": "progress rows identical to summary rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "gamma 0.9: rows are seeds 1000 to 1019 in order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "gamma 0.5: rows are seeds 1000 to 1019 in order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "gamma 0.99: rows are seeds 1000 to 1019 in order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "every recomputed value within the protocol tolerance",
+   "ok": true,
+   "detail": "720 of 720 match; worst relative difference above 1e-6: 3.49e-15; "
+  },
+  {
+   "name": "gamma 0.9: stored verdict equals verdict from stored rows",
+   "ok": true,
+   "detail": "H1"
+  },
+  {
+   "name": "gamma 0.9: stored verdict equals verdict from recomputed rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "gamma 0.5: stored verdict equals verdict from stored rows",
+   "ok": true,
+   "detail": "H1"
+  },
+  {
+   "name": "gamma 0.5: stored verdict equals verdict from recomputed rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "gamma 0.99: stored verdict equals verdict from stored rows",
+   "ok": true,
+   "detail": "H1"
+  },
+  {
+   "name": "gamma 0.99: stored verdict equals verdict from recomputed rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary_verdict equals gamma 0.9 verdict",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary counts",
+   "ok": true,
+   "detail": "paper_err > 1e-3 on 20 of 20; corr_err <= 1e-10 on 20 of 20"
+  },
+  {
+   "name": "associativity residuals on the predicted side (stored values, not recomputed)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity: serial_matched left fold equals serial",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity: serial_matched and paper share the serial form",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "swap two primary rows",
+   "rejected": true
+  },
+  {
+   "name": "set one corrected error above 1e-10",
+   "rejected": true
+  },
+  {
+   "name": "scale one paper error by 1.001",
+   "rejected": true
+  },
+  {
+   "name": "replace seed 1003 with dev seed 7",
+   "rejected": true
+  },
+  {
+   "name": "drop the last primary instance",
+   "rejected": true
+  },
+  {
+   "name": "flip primary verdict H1 to H0",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": {
+   "verdict": "H1",
+   "paper_err_min": 0.09612102884860736,
+   "paper_err_max": 0.19497221198076659,
+   "corr_err_min": 1.619612876173112e-16,
+   "corr_err_max": 3.6345961794728627e-16
+  },
+  "n_paper_above_floor": 20,
+  "n_corrected_at_tolerance": 20
+ },
+ "not_recomputed": [
+  "chunked_w8_vs_blelloch",
+  "assoc_residual (segment draws are not specified in PROTOCOL.md)"
+ ],
+ "numpy": "2.3.5"
+}

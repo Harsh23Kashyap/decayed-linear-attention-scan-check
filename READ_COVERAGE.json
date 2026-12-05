@@ -1,0 +1,11 @@
+{"paper": {"title": "Higher-order Linear Attention", "version": "arXiv v3", "url": "https://arxiv.org/abs/2510.27258v3", "pdf_sha256": "81887193a9aca5fa2c296516c11959fb08e99be28de875dede6b6253fbd9f14d"},
+ "depth": "express",
+ "sections_read": ["Abstract", "1 Introduction", "2 Background", "3 Higher-order Linear Attention", "3.1 Causal masking via extended summaries", "4 Chunk-parallel training via associative scans", "4.1 Unmasked monoid", "4.2 Masked semidirect product", "4.3 Adding decay and regularization", "5 Implementation details and complexity", "5.1 Pseudocode", "5.2 Implementation considerations", "9 Conclusion"],
+ "pages_total": 21, "pages_read": 10, "pages_skimmed": 11,
+ "pages_read_list": [1, 2, 3, 4, 5, 6, 7, 8, 9, 19],
+ "pages_skimmed_list": [10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21],
+ "figures_total": 2, "figures_inspected": ["Figure 1 (page 4, rendered as image): three equivalent views of second-order HLA"],
+ "tables_total": 0,
+ "code": {"repo": "https://github.com/yifanzhang-pro/HLA", "commit": "f871e74907c1180ec0104b503e21e4cb64740438", "license": "CC-BY-4.0", "files_read": [{"path": "README.md", "lines": 29}, {"path": "LICENSE", "lines": 0}]},
+ "excluded": [{"path": "Sections 6 (AHLA) and 7 (third order), pages 10 to 17", "reason": "skimmed; the reproduction targets second-order HLA only"}, {"path": "Section 8 Related Work, page 18", "reason": "skimmed; no result to reproduce"}, {"path": "References, pages 20 to 21", "reason": "skimmed"}, {"path": "Figure 2 (AHLA)", "reason": "belongs to the skimmed Section 6"}, {"path": "HLA repo index.html and docs/", "reason": "project page and images, no code"}],
+ "open_questions": ["Decayed masked case: the serial update in Section 4.3 and Algorithm 1 adds k_t k_t^T C_{t-1} undecayed, while the decayed semidirect product in Section 4.2 adds S_B (rho_B C_A), which for a single-token B is gamma k_t k_t^T C_{t-1}. Which one Theorem 2 means, and which matches a decayed masked bilinear form, is not written down.", "The paper writes the mask L as including the diagonal yet calls the result strictly causal; the identity includes the j = t term.", "No experiments are reported, so there are no paper numbers to match; the reproduction can only check exactness and floating-point error."]}

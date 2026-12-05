@@ -1,0 +1,6 @@
+# Structural numbers, not results
+# arXiv identifier of the paper (2510.27258v3)
+2510
+2510.27258
+# license version, CC BY 4.0
+4.0

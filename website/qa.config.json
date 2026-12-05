@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-092-prefs"],
+  "steps": [
+    {"name": "choose gamma 0.5", "actions": [{"select": ["#gamma", "0.5"]}], "expect": [{"text": ["#metrics-cap", "gamma 0.5"]}]},
+    {"name": "choose seed 1005", "actions": [{"select": ["#seed", "1005"]}], "expect": [{"text": ["#metrics-cap", "Seed 1005"]}, {"text": ["#verdict", "seed 1005"]}]},
+    {"name": "compare single-token fix", "actions": [{"select": ["#vb", "serial_matched"]}], "expect": [{"text": ["#th-b", "Single-token fix only"]}]},
+    {"name": "open limits", "actions": [{"click": "details:nth-of-type(3) summary"}], "expect": [{"visible": "details:nth-of-type(3) p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export-base", "checker": "python3 website/tools/check_export.py {file}"},
+  "colorSchemes": ["dark"],
+  "minTabStops": 8
+}
