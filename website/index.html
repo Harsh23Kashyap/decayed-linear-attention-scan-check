@@ -22,7 +22,8 @@
     <div id="app" hidden>
       <section class="hero" aria-labelledby="q">
         <div class="hero-text">
-          <h1 id="q">Does a parallel scan give the same outputs as the step-by-step update in Higher-order Linear Attention?</h1>
+          <h1 id="q">Parallel scans for higher-order attention</h1>
+<details class="study-question"><summary>Read the full question</summary><p>Does a parallel scan give the same outputs as the step-by-step update in Higher-order Linear Attention?</p></details>
           <h2 class="small-h">What the paper set out to do</h2>
           <p>Higher-order Linear Attention keeps a few running summaries of the keys and values, so second-order attention can stream one token at a time with a fixed-size state. Theorem 1 says those summaries give exactly the masked second-order output. Theorem 2 says the summaries can also be combined in parallel, with an associative operator under a Blelloch scan, and the result equals the serial update.</p>
           <h2 class="small-h">Decay off: what we reproduced, Theorems 1 and 2</h2>
