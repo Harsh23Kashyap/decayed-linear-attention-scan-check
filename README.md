@@ -1,5 +1,7 @@
 # Checking the decayed scan in Higher-order Linear Attention
 
+[Study website](https://harsh23kashyap.github.io/decayed-linear-attention-scan-check/)
+
 This is an independent study of Higher-order Linear Attention (arXiv 2510.27258v3, Zhang, Qin, Wang and Gu). The paper computes second-order attention from fixed-size prefix summaries, as a serial update (Theorem 1) and as a parallel prefix scan over a concatenation operator (Theorem 2). We reimplemented both theorems in NumPy from the written equations.
 
 ## Reproduction
