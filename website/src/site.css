@@ -89,3 +89,10 @@ main { min-height: 100vh; }
 .controls label { flex: 1 1 12rem; min-width: 0; max-width: 100%; }
 .controls select { width: 100%; max-width: 100%; }
 tbody th { font-weight: 500; }
+
+.controls select {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
